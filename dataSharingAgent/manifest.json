@@ -1,0 +1,35 @@
+{
+  "name": "dataSharingAgent",
+  "about": "Discover external datasets and share files within the workspace.",
+  "ploinky": "sso enable",
+  "sso": {
+    "providerAgent": "userPersistoAgent"
+  },
+  "lite-sandbox": true,
+  "ideSettings": [
+    {
+      "key": "data-sharing-connections",
+      "label": "Data Sharing Connections",
+      "scope": "workspace",
+      "pluginKey": "dataSharingAgent/data-sharing-connections",
+      "settingsComponent": "data-sharing-connections",
+      "adminOnly": true
+    }
+  ],
+  "agent": "node /code/server.mjs",
+  "profiles": {
+    "default": {
+      "openPorts": [
+        "3021:3021"
+      ]
+    }
+  },
+  "routerAccess": {
+    "httpRoutes": [
+      {
+        "path": "/base-agent-additional-server/dataSharingAgent/3021/files/*",
+        "access": "authenticated"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+.data-sharing-modal-dialog {
+    --modal-width: 640px;
+}
+
+data-sharing-modal {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: inherit;
+}
+
+data-sharing-modal .data-sharing-modal-fields {
+    display: grid;
+    gap: var(--space-md);
+    overflow-wrap: anywhere;
+}
+
+data-sharing-modal [hidden],
+data-sharing-modal [role="status"]:empty {
+    display: none;
+}
+
+data-sharing-modal pre {
+    white-space: pre-wrap;
+}
+
+data-sharing-modal .data-sharing-connection-toggle:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}

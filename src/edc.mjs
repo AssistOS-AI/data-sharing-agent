@@ -1,5 +1,5 @@
-import { readTextLimited } from './http-util.mjs';
-import { terms } from './ranking.mjs';
+import { readTextLimited } from '../dataSharingAgent/src/http-util.mjs';
+import { terms } from '../dataSharingAgent/src/ranking.mjs';
 
 const VOCAB = 'https://w3id.org/edc/v0.0.1/ns/';
 const DCAT = 'http://www.w3.org/ns/dcat#';

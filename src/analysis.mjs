@@ -1,5 +1,5 @@
 import { searchHf, searchZenodo, hfPreview } from './sources.mjs';
-import { rankDatasets, searchQueries } from './ranking.mjs';
+import { rankDatasets, searchQueries } from '../dataSharingAgent/src/ranking.mjs';
 import { evaluatePolicy } from './policy.mjs';
 
 export async function analyze(problem, intendedUse, { edc, dcat, edcs = edc ? [['main', edc]] : [], dcats = dcat ? [['main', dcat]] : [], hfToken, hfEnabled = true, zenodoEnabled = true, zenodoUrl, cached = [] } = {}) {

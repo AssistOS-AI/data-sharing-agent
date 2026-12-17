@@ -1,0 +1,47 @@
+<div class="data-sharing-layout">
+    <section class="data-sharing-section" aria-labelledby="data-sharing-search-title">
+        <h2 class="settings-section-title" id="data-sharing-search-title">Find datasets in external sources</h2>
+        <form class="data-sharing-search" data-search-form>
+            <div class="data-sharing-search-controls">
+                <div>
+                    <label class="form-label" for="data-sharing-query">Search external datasets</label>
+                    <input id="data-sharing-query" class="form-input" name="query" type="search" maxlength="200"
+                           placeholder="e.g. ocean temperature" aria-describedby="data-sharing-search-help" required>
+                </div>
+                <div>
+                    <label class="form-label" for="data-sharing-provider">External source</label>
+                    <select id="data-sharing-provider" class="form-input" name="provider">
+                        <option value="" selected>All sources</option>
+                    </select>
+                </div>
+                <button type="submit" class="general-button">Search sources</button>
+                <p class="settings-section-description data-sharing-search-help" id="data-sharing-search-help">
+                    Search by topic, keywords, or dataset name across enabled sources. Add a result to save it in your workspace catalog.
+                </p>
+            </div>
+        </form>
+        <p class="settings-status data-sharing-status" data-status role="status" aria-live="polite"></p>
+        <ul class="data-sharing-list" data-results aria-label="External dataset search results"></ul>
+    </section>
+    <section class="data-sharing-section" aria-labelledby="data-sharing-library-title">
+        <div class="data-sharing-library-heading">
+            <h2 class="settings-section-title" id="data-sharing-library-title">Workspace datasets</h2>
+            <div class="settings-card-actions">
+                <button type="button" class="gray-button" data-refresh disabled>Refresh catalog</button>
+                <button type="button" class="gray-button" data-upload disabled>Add workspace file</button>
+            </div>
+        </div>
+        <div>
+            <label class="form-label" for="data-sharing-library-query">Filter workspace datasets</label>
+            <input id="data-sharing-library-query" class="form-input" data-library-query type="search" aria-controls="data-sharing-library"
+                   placeholder="e.g. imdb or Zenodo" aria-describedby="data-sharing-library-help" disabled>
+            <p class="settings-section-description data-sharing-filter-help" id="data-sharing-library-help">
+                Filter datasets already added to this workspace by name, description, or source.
+            </p>
+        </div>
+        <p class="settings-status data-sharing-status" data-library-status role="status" aria-live="polite"></p>
+        <ul class="data-sharing-list" id="data-sharing-library" data-library aria-labelledby="data-sharing-library-title" aria-busy="true">
+            <li class="settings-empty-state">Loading workspace datasets…</li>
+        </ul>
+    </section>
+</div>

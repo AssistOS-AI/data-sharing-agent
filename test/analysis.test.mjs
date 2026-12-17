@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { rankDatasets, searchQueries } from '../src/ranking.mjs';
+import { rankDatasets, searchQueries } from '../dataSharingAgent/src/ranking.mjs';
 import { alaStatus, runAlaAnalysis } from '../src/ala.mjs';
 import { mcpResult, MCP_TOOLS } from '../src/mcp.mjs';
 

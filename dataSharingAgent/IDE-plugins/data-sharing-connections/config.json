@@ -1,0 +1,19 @@
+{
+  "pluginCategory": "application",
+  "id": "data-sharing-connections",
+  "component": "data-sharing-connections",
+  "location": [],
+  "label": "Data Sharing Connections",
+  "presenter": "DataSharingConnections",
+  "type": "global",
+  "autoPin": false,
+  "dependencies": [
+    {
+      "component": "data-sharing-modal",
+      "presenter": "DataSharingModal",
+      "type": "modal",
+      "ownerComponent": "data-sharing-launcher"
+    }
+  ],
+  "settings": "data-sharing-connections"
+}

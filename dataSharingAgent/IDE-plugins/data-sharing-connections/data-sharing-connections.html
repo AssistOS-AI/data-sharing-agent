@@ -1,0 +1,43 @@
+<section class="data-sharing-connections" aria-label="Data Sharing Connections">
+    <p class="settings-status" role="status" data-status aria-live="polite"></p>
+    <section class="settings-card settings-card-static">
+        <h2 class="settings-section-title">External providers</h2>
+        <div class="form-group">
+            <label class="form-label" for="data-sharing-connection-provider">Provider</label>
+            <select id="data-sharing-connection-provider" class="form-input" data-providers
+                    aria-describedby="data-sharing-provider-help" disabled></select>
+            <p class="settings-section-description" id="data-sharing-provider-help">
+                Select a provider to open its settings. You can enable it, manage its access token, and test the saved connection.
+            </p>
+        </div>
+    </section>
+    <template data-provider-fields>
+        <p data-provider-state></p>
+        <label class="data-sharing-connection-toggle"><input name="enabled" type="checkbox"> Enable provider</label>
+        <label class="form-label" data-service-field>Service
+            <select class="form-input" name="origin"></select>
+        </label>
+        <label class="form-label">Access token (optional)
+            <input class="form-input" name="token" type="password" maxlength="1024" autocomplete="new-password">
+        </label>
+        <label class="data-sharing-connection-toggle" data-clear-token>
+            <input name="clearToken" type="checkbox"> Remove saved token
+        </label>
+    </template>
+    <section class="settings-card settings-card-static">
+        <h2 class="settings-section-title">External DCAT catalogs</h2>
+        <p class="settings-section-description">DCAT (Data Catalog Vocabulary) is a standard vocabulary for describing datasets, including names, descriptions, licenses, and links to files.</p>
+        <p class="settings-section-description">A public catalog lets anyone view its dataset listings without signing in or using an access token. Add its HTTPS address in JSON-LD format to include those listings in Explorer search. Files stay with the original provider and may have separate access rules.</p>
+        <p class="settings-section-description data-sharing-catalog-example">
+            Public example from Semantic Data Charter
+            <a href="https://raw.githubusercontent.com/SemanticDataCharter/sdc_dcat3_ap/main/samples/nhanes-participant/catalog.jsonld" target="_blank" rel="noopener noreferrer">https://raw.githubusercontent.com/SemanticDataCharter/sdc_dcat3_ap/main/samples/nhanes-participant/catalog.jsonld</a>
+        </p>
+        <div data-sources></div>
+        <button type="button" class="gray-button" data-add disabled>Add DCAT catalog</button>
+    </section>
+    <template data-source-fields>
+        <label class="form-label">Catalog name<input class="form-input" name="label" required maxlength="100"></label>
+        <label class="form-label">Catalog URL<input class="form-input" type="url" name="origin" required></label>
+        <label class="data-sharing-connection-toggle"><input type="checkbox" name="enabled" checked>Enable catalog</label>
+    </template>
+</section>

@@ -27,7 +27,7 @@ Supported intended uses are `research`, `training`, and `commercial`. A dataset 
 
 ## Interfaces
 
-The UI has Search, Analysis, Policy simulation, Approvals, Local files, and Settings pages. Settings can add, edit, remove, enable, disable, and test sources without a server restart. Secrets are redacted in settings responses. REST routes are under `/api/v1`; `/mcp` exposes JSON-RPC tools described in [the agent skill](../skills/hub-mcp/SKILL.md). ALA may enrich analysis, but BM25 works without it and ALA cannot make policy decisions.
+The UI has Search, Analysis, Policy simulation, Approvals, Local files, and Settings pages. Settings can add, edit, remove, enable, disable, and test sources without a server restart. Secrets are redacted in settings responses. REST routes are under `/api/v1`; `/mcp` exposes JSON-RPC tools described in [the agent skill](../dataSharingAgent/skills/hub-mcp/SKILL.md). ALA may enrich analysis, but BM25 works without it and ALA cannot make policy decisions.
 
 ## Deployment boundary
 

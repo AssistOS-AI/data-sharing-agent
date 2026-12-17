@@ -1,0 +1,9 @@
+data-sharing-launcher {
+    display: inline-flex;
+    align-items: stretch;
+    min-width: 0;
+}
+
+data-sharing-launcher[data-host-orientation="vertical"] .app-plugin-tool-button {
+    width: 100%;
+}

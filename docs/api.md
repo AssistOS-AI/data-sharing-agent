@@ -55,7 +55,7 @@ Search returns `{items,errors,nextCursor:null}`. Source groups are `hf`, `zenodo
 
 ## MCP
 
-`POST /mcp` is a stateless JSON-RPC endpoint using protocol version `2025-11-25`. It exposes `list_sources`, `search_datasets`, `deep_analyze_datasets`, `inspect_dataset`, `check_dataset_policy`, `acquire_dataset`, and `get_job_status`. See [the MCP skill](../skills/hub-mcp/SKILL.md) for tool inputs and agent workflow.
+`POST /mcp` is a stateless JSON-RPC endpoint using protocol version `2025-11-25`. It exposes `list_sources`, `search_datasets`, `deep_analyze_datasets`, `inspect_dataset`, `check_dataset_policy`, `acquire_dataset`, and `get_job_status`. See [the MCP skill](../dataSharingAgent/skills/hub-mcp/SKILL.md) for tool inputs and agent workflow.
 
 ```bash
 curl -X POST http://127.0.0.1:8787/mcp -H 'Content-Type: application/json' \

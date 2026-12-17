@@ -1,0 +1,31 @@
+{
+  "pluginCategory": "application",
+  "id": "data-sharing",
+  "component": "data-sharing-launcher",
+  "location": [
+    "file-exp:toolbar-plugins-dropdown"
+  ],
+  "label": "Data Sharing",
+  "tooltip": "Discover datasets and share them with workspace members.",
+  "icon": "./dataset-share.svg",
+  "presenter": "DataSharingLauncher",
+  "type": "embedded",
+  "autoPin": false,
+  "toolbarModal": {
+    "mode": "component",
+    "component": "data-sharing-panel"
+  },
+  "dependencies": [
+    {
+      "component": "data-sharing-panel",
+      "presenter": "DataSharingPanel",
+      "ownerComponent": "data-sharing-launcher"
+    },
+    {
+      "component": "data-sharing-modal",
+      "presenter": "DataSharingModal",
+      "type": "modal",
+      "ownerComponent": "data-sharing-launcher"
+    }
+  ]
+}

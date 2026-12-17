@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const skill = resolve(root, 'skills/dataset-analyst');
-const publicationSkill = resolve(root, 'skills/publication-assistant');
+const skill = resolve(root, 'dataSharingAgent/skills/dataset-analyst');
+const publicationSkill = resolve(root, 'dataSharingAgent/skills/publication-assistant');
 const sibling = resolve(root, '..', 'AdvancedLanguageAgent', 'bin', 'ala.mjs');
 let busy = false;
 

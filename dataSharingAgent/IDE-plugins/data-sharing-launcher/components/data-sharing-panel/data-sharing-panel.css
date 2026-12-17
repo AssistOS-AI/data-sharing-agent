@@ -1,0 +1,267 @@
+data-sharing-panel {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--space-xl);
+}
+
+.data-sharing-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+}
+
+.data-sharing-section {
+    display: grid;
+    gap: var(--space-md);
+    min-width: 0;
+}
+
+.data-sharing-library-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.data-sharing-library-heading > .settings-section-title {
+    font-size: var(--font-xl);
+}
+
+.data-sharing-list,
+.data-sharing-file-list {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.data-sharing-list:empty,
+.data-sharing-status:empty {
+    display: none;
+}
+
+.data-sharing-layout .data-sharing-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+    align-items: start;
+}
+
+@media (min-width: 540px) {
+    .data-sharing-layout .data-sharing-card:has(> .settings-card-actions:not(:empty)) {
+        grid-template-columns: minmax(0, 1fr) fit-content(48%);
+        column-gap: var(--space-md);
+    }
+
+    .data-sharing-card > .settings-card-actions {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+.data-sharing-card > .data-sharing-description-section,
+.data-sharing-card > .data-sharing-files {
+    grid-column: 1 / -1;
+}
+
+.data-sharing-card .settings-card-title {
+    overflow-wrap: anywhere;
+}
+
+.data-sharing-card a:focus-visible,
+.data-sharing-card summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.data-sharing-card p,
+.data-sharing-status {
+    margin: 0;
+}
+
+.data-sharing-description {
+    color: var(--text-soft);
+    font-size: var(--font-sm);
+    line-height: var(--line-relaxed);
+    overflow-wrap: anywhere;
+}
+
+.data-sharing-card > .settings-card-actions {
+    justify-content: flex-end;
+}
+
+.data-sharing-card > .settings-card-actions:empty {
+    display: none;
+}
+
+.data-sharing-card > .settings-card-actions > button {
+    flex: 0 1 auto;
+}
+
+.data-sharing-search {
+    padding: var(--space-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+}
+
+.data-sharing-search-controls {
+    display: grid;
+    grid-template-areas:
+        "query source submit"
+        "help help help";
+    grid-template-columns: minmax(0, 1fr) minmax(9rem, auto) auto;
+    align-items: end;
+    gap: var(--space-sm);
+}
+
+.data-sharing-search-controls > :first-child { grid-area: query; }
+.data-sharing-search-controls > :nth-child(2) { grid-area: source; }
+.data-sharing-search-controls > button { grid-area: submit; }
+
+.data-sharing-search-help {
+    grid-area: help;
+    margin: 0;
+}
+
+.data-sharing-filter-help {
+    margin: var(--space-xs) 0 0;
+}
+
+.data-sharing-card-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.data-sharing-visibility {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.data-sharing-info-button {
+    display: inline-grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text-soft);
+    font-size: var(--font-xs);
+    font-weight: var(--font-semibold);
+    cursor: pointer;
+}
+
+.data-sharing-info-button:hover,
+.data-sharing-info-button:focus-visible {
+    color: var(--accent);
+    outline: 1px solid var(--accent);
+}
+
+.data-sharing-visibility-hint {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    width: min(17rem, 55vw);
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text);
+    font-size: var(--font-sm);
+    line-height: var(--line-relaxed);
+    visibility: hidden;
+}
+
+.data-sharing-visibility:not([data-dismissed]):is(:hover, :focus-within) .data-sharing-visibility-hint,
+.data-sharing-visibility:has(.data-sharing-info-button[aria-expanded="true"]) .data-sharing-visibility-hint {
+    visibility: visible;
+}
+
+.data-sharing-file-list {
+    margin-top: var(--space-sm);
+}
+
+.data-sharing-files {
+    margin-top: var(--space-xs);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--border);
+    font-size: var(--font-sm);
+}
+
+.data-sharing-files summary,
+.data-sharing-description-details summary {
+    width: fit-content;
+    cursor: pointer;
+    font-weight: var(--font-semibold);
+}
+
+.data-sharing-description-details {
+    font-size: var(--font-sm);
+}
+
+.data-sharing-description-details[open] > p {
+    margin-top: var(--space-xs);
+}
+
+.data-sharing-description-section:has(> .data-sharing-description-details[open]) > .data-sharing-description,
+.data-sharing-description-mobile {
+    display: none;
+}
+
+@media (min-width: 721px) {
+    .data-sharing-description-details[data-mobile-only] {
+        display: none;
+    }
+
+    .data-sharing-description-section:has(> .data-sharing-description-details[data-mobile-only][open]) > .data-sharing-description-desktop {
+        display: block;
+    }
+}
+
+@media (max-width: 720px) {
+    .data-sharing-description-mobile {
+        display: block;
+    }
+
+    .data-sharing-description-desktop {
+        display: none;
+    }
+}
+
+.data-sharing-file-list a {
+    display: block;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    background: var(--surface-soft);
+    color: var(--accent);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+    data-sharing-panel {
+        padding: var(--space-lg);
+    }
+}
+
+
+@media (max-width: 480px) {
+    .data-sharing-search-controls {
+        grid-template-areas:
+            "query query"
+            "help help"
+            "source submit";
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+}
+
+.data-sharing-layout [hidden] { display: none; }

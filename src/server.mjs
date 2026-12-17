@@ -8,7 +8,7 @@ import { evaluatePolicy, USES, configurePolicy, getPolicyConfig } from './policy
 import { searchHf, searchZenodo, getHf, getZenodo, hfFileUrl, hfPreview, zenodoFileUrl, hfAccount } from './sources.mjs';
 import { SourceConfig } from './source-config.mjs';
 import { Sink } from './sink.mjs';
-import { rankDatasets } from './ranking.mjs';
+import { rankDatasets } from '../dataSharingAgent/src/ranking.mjs';
 import { analyze } from './analysis.mjs';
 import { alaStatus, runAlaAnalysis, runAlaPublicationAssist } from './ala.mjs';
 import { publishHf, createZenodoDraft, publishZenodoDraft, fileName, parsePublicationSuggestions } from './publishing.mjs';

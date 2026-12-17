@@ -1,0 +1,254 @@
+{
+  "tools": [
+    {
+      "name": "data_sharing_connections",
+      "title": "List Data Sharing connections",
+      "description": "Show saved connection settings without tokens.",
+      "command": "node",
+      "args": [
+        "tools/workspace-sharing.mjs",
+        "connections"
+      ],
+      "cwd": "/code",
+      "inputSchema": {}
+    },
+    {
+      "name": "data_sharing_save_connection",
+      "title": "Save Data Sharing connection",
+      "description": "Save a workspace connection as an administrator.",
+      "command": "node",
+      "args": [
+        "tools/workspace-sharing.mjs",
+        "save_connection"
+      ],
+      "cwd": "/code",
+      "inputSchema": {
+        "provider": {
+          "type": "string",
+          "optional": false
+        },
+        "enabled": {
+          "type": "boolean",
+          "optional": false
+        },
+        "origin": {
+          "type": "string",
+          "optional": false
+        },
+        "token": {
+          "type": "string",
+          "optional": true
+        },
+        "clearToken": {
+          "type": "boolean",
+          "optional": true
+        }
+      },
+      "delegations": [
+        {
+          "key": "sharingDpu",
+          "targetAgentId": "agent:AchillesIDE/dpuAgent",
+          "tools": [
+            "dpu_secret_get",
+            "dpu_secret_put",
+            "dpu_secret_delete"
+          ],
+          "scopes": [
+            "secret:read",
+            "secret:write"
+          ],
+          "ttlSeconds": 120
+        }
+      ]
+    },
+    {
+      "name": "data_sharing_test_connection",
+      "title": "Test Data Sharing connection",
+      "description": "Verify a workspace connection as an administrator.",
+      "command": "node",
+      "args": [
+        "tools/workspace-sharing.mjs",
+        "test_connection"
+      ],
+      "cwd": "/code",
+      "inputSchema": {
+        "provider": {
+          "type": "string",
+          "optional": false
+        }
+      },
+      "delegations": [
+        {
+          "key": "sharingDpu",
+          "targetAgentId": "agent:AchillesIDE/dpuAgent",
+          "tools": [
+            "dpu_secret_get"
+          ],
+          "scopes": [
+            "secret:read"
+          ],
+          "ttlSeconds": 120
+        }
+      ]
+    },
+    {
+      "name": "data_sharing_search",
+      "title": "Search provider datasets",
+      "description": "Search public dataset catalogs enabled in this workspace.",
+      "command": "node",
+      "args": [
+        "tools/workspace-sharing.mjs",
+        "search"
+      ],
+      "cwd": "/code",
+      "inputSchema": {
+        "query": {
+          "type": "string",
+          "optional": false
+        },
+        "provider": {
+          "type": "string",
+          "optional": true
+        }
+      },
+      "delegations": [
+        {
+          "key": "sharingDpu",
+          "targetAgentId": "agent:AchillesIDE/dpuAgent",
+          "tools": [
+            "dpu_secret_get"
+          ],
+          "scopes": [
+            "secret:read"
+          ],
+          "ttlSeconds": 120
+        }
+      ]
+    },
+    {
+      "name": "data_sharing_list",
+      "title": "List workspace datasets",
+      "description": "List datasets shared with workspace members.",
+      "command": "node",
+      "args": [
+        "tools/workspace-sharing.mjs",
+        "list"
+      ],
+      "cwd": "/code",
+      "inputSchema": {}
+    },
+    {
+      "name": "data_sharing_share",
+      "title": "Share dataset in workspace",
+      "description": "Share an open provider dataset with workspace members.",
+      "command": "node",
+      "args": [
+        "tools/workspace-sharing.mjs",
+        "share"
+      ],
+      "cwd": "/code",
+      "inputSchema": {
+        "provider": {
+          "type": "string",
+          "optional": false
+        },
+        "externalId": {
+          "type": "string",
+          "optional": false
+        },
+        "expectedOrigin": {
+          "type": "string",
+          "optional": false
+        }
+      }
+    },
+    {
+      "name": "data_sharing_unshare",
+      "title": "Remove workspace share",
+      "description": "Remove a dataset from the workspace catalog.",
+      "command": "node",
+      "args": [
+        "tools/workspace-sharing.mjs",
+        "unshare"
+      ],
+      "cwd": "/code",
+      "inputSchema": {
+        "id": {
+          "type": "string",
+          "optional": false
+        }
+      }
+    },
+    {
+      "name": "data_sharing_save_source",
+      "title": "Save Source",
+      "description": "Configure a public DCAT source as administrator.",
+      "command": "node",
+      "args": [
+        "tools/workspace-sharing.mjs",
+        "save_source"
+      ],
+      "cwd": "/code",
+      "inputSchema": {
+        "name": {
+          "type": "string",
+          "optional": false
+        },
+        "origin": {
+          "type": "string",
+          "optional": false
+        },
+        "enabled": {
+          "type": "boolean",
+          "optional": false
+        },
+        "remove": {
+          "type": "boolean",
+          "optional": true
+        }
+      }
+    },
+    {
+      "name": "data_sharing_upload",
+      "title": "Upload",
+      "description": "Start an authenticated workspace file upload and return a transfer ID.",
+      "command": "node",
+      "args": [
+        "tools/workspace-sharing.mjs",
+        "upload"
+      ],
+      "cwd": "/code",
+      "inputSchema": {
+        "name": {
+          "type": "string",
+          "optional": false
+        },
+        "size": {
+          "type": "number",
+          "optional": false
+        }
+      }
+    },
+    {
+      "name": "data_sharing_access",
+      "title": "Access",
+      "description": "Read, summarize or authorize download of a workspace file.",
+      "command": "node",
+      "args": [
+        "tools/workspace-sharing.mjs",
+        "access"
+      ],
+      "cwd": "/code",
+      "inputSchema": {
+        "externalId": {
+          "type": "string",
+          "optional": false
+        },
+        "permission": {
+          "type": "string",
+          "optional": false
+        }
+      }
+    }
+  ]
+}

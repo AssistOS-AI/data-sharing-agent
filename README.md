@@ -2,6 +2,18 @@
 
 A self-hosted Node.js server for discovering, using, and publishing datasets. It connects to Hugging Face, Zenodo, DCAT catalogs, and EDC/Dataspace Protocol consumers. It provides a browser UI, REST API, and MCP endpoint. Search uses BM25 and metadata heuristics. ALA is optional and disabled by default. The server uses the official `@huggingface/hub` library for publishing; no web framework or separate database is required.
 
+## Achilles IDE integration
+
+Enable `dataSharingAgent` and `dpuAgent` in the Explorer workspace. In **Settings → Marketplace → dataSharingAgent → Configure**, choose Hugging Face or Zenodo to configure and test it, or add a public HTTPS DCAT catalog. Data Sharing checks access using the Ploinky-signed identity. Provider tokens are stored in **Confidential → Secrets** and retrieved with the signed-in user’s delegated permissions. When a member cannot read the token, search uses public access.
+
+In **Tools → Data Sharing**, **Search external datasets** searches the enabled sources. **Add to workspace catalog** saves metadata and a reference. **Filter workspace datasets** searches the entries already added. The catalog belongs to the current workspace. Files from an external provider remain at that provider.
+
+Workspace members can use **Add workspace file** to upload files for the workspace. The uploader or a workspace administrator can remove an uploaded file. Data Sharing stores them in its workspace volume and transfers them in 4 MiB HTTP chunks. Chrome and Edge save large downloads directly to disk. A temporary request error is retried at the same offset. An interrupted upload can be retried in its open dialog. Inactive downloads and incomplete uploads expire after one hour. The agent periodically removes expired sessions and partial files.
+
+The [workspace skill](dataSharingAgent/skills/dataSharingSkill/SKILL.md) lives alongside the three standalone guides. The repository-level skills path links to that directory for Ploinky discovery.
+
+The standalone Hub can be started separately with the commands below.
+
 ## Start
 
 Requires Node.js 22 or newer. Run:
@@ -24,4 +36,4 @@ The Hub has **no built-in login, sessions, or API tokens**. In a deployed system
 
 Existing `HF_TOKEN`, `ZENODO_TOKEN`, `EDC_*`, and `HUB_DCAT_URL` environment settings are imported into the editable source list on the first start of a new data directory. Later changes are made in Settings. The Hub does not ship an EDC connector binary; it connects to your organization's consumer EDC. An EDC connector and data-space membership are required before DSP search or transfer can work.
 
-The **Publish** tab handles local uploads and Hugging Face commits or Zenodo drafts. The **Monitoring** tab shows ALA sessions and saved execution history. See the [publishing guide](docs/publishing.md), [specification](docs/specification.md), [implementation plan](docs/plan.md), [API guide](docs/api.md), [MCP agent skill](skills/hub-mcp/SKILL.md), [ALA guide](docs/ala.md), and [verification report](docs/verification.md).
+The **Publish** tab handles local uploads and Hugging Face commits or Zenodo drafts. The **Monitoring** tab shows ALA sessions and saved execution history. See the [publishing guide](docs/publishing.md), [specification](docs/specification.md), [implementation plan](docs/plan.md), [API guide](docs/api.md), [MCP agent skill](dataSharingAgent/skills/hub-mcp/SKILL.md), [ALA guide](docs/ala.md), and [verification report](docs/verification.md).

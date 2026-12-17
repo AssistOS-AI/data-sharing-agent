@@ -1,0 +1,41 @@
+data-sharing-connections {
+    display: block;
+    width: 100%;
+}
+
+.data-sharing-connections {
+    display: grid;
+    gap: var(--space-lg);
+    max-width: 52rem;
+    margin-inline: auto;
+    padding: var(--space-lg);
+    box-sizing: border-box;
+}
+
+.data-sharing-connections .settings-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+    align-items: start;
+}
+
+.data-sharing-connections .settings-card-actions {
+    justify-content: flex-start;
+}
+
+.data-sharing-connections .settings-status {
+    margin: 0;
+}
+
+.data-sharing-connections .settings-status:empty {
+    display: none;
+}
+
+.data-sharing-connections [data-sources] {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.data-sharing-catalog-example a {
+    display: block;
+    overflow-wrap: anywhere;
+}

@@ -1,5 +1,5 @@
 import { EdcConnector } from './edc.mjs';
-import { DcatCatalog } from './dcat.mjs';
+import { DcatCatalog } from '../dataSharingAgent/src/dcat.mjs';
 
 const bad = message => { throw Object.assign(new Error(message), { status: 400, code: 'INVALID_SOURCE_CONFIG' }); };
 const validId = id => typeof id === 'string' && /^[a-z][a-z0-9-]{1,39}$/.test(id) && !['hf', 'zenodo'].includes(id);
